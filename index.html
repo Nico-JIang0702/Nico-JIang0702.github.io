@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蒋钧丞 Nico Jiang · 机械工程</title>
+<style>
+:root{
+  --bg:#070b12;
+  --bg2:#0b1220;
+  --panel:#0e1626;
+  --line:rgba(255,255,255,.08);
+  --text:#e8eef6;
+  --muted:#8b98ab;
+  --accent:#00e5ff;
+  --accent-dim:rgba(0,229,255,.14);
+  --maxw:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#04121a}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+/* ---------- 背景网格 ---------- */
+.grid-bg{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(rgba(0,229,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.03) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 100%);
+}
+
+/* ---------- 导航 ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(7,11,18,.7);
+  border-bottom:1px solid var(--line);
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;letter-spacing:.12em;font-size:15px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:32px;font-size:14px;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--text);
+  width:40px;height:40px;border-radius:8px;font-size:18px;cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative}
+.hero-inner{display:flex;align-items:center;gap:72px;width:100%}
+.hero-text{flex:1;min-width:0}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;letter-spacing:.2em;color:var(--accent);
+  border:1px solid var(--accent-dim);background:var(--accent-dim);
+  padding:6px 16px;border-radius:999px;margin-bottom:28px;
+}
+.hero-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 10px var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{
+  font-size:clamp(48px,8vw,96px);font-weight:800;line-height:1.05;
+  letter-spacing:-.02em;margin-bottom:8px;
+}
+h1 .en{display:block;font-size:clamp(20px,3vw,32px);font-weight:600;color:var(--muted);
+  letter-spacing:.28em;margin-top:14px}
+.hero-sub{font-size:clamp(17px,2vw,21px);color:var(--muted);margin:26px 0 8px}
+.hero-slogan{
+  font-size:clamp(19px,2.4vw,26px);font-weight:600;
+  background:linear-gradient(90deg,var(--accent),#7df9ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:40px;
+}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:14px 32px;border-radius:10px;font-size:15px;font-weight:600;
+  transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;
+}
+.btn-primary{background:var(--accent);color:#04121a}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,229,255,.35)}
+.btn-ghost{border:1px solid var(--line);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-photo{flex-shrink:0;position:relative}
+.hero-photo img{
+  width:300px;height:380px;object-fit:cover;border-radius:16px;
+  border:1px solid var(--line);
+}
+.hero-photo::before{
+  content:"";position:absolute;inset:-2px;border-radius:18px;z-index:-1;
+  background:linear-gradient(135deg,var(--accent),transparent 60%);
+  opacity:.5;filter:blur(12px);
+}
+.hero-photo::after{
+  content:"IMPERIAL · MECH ENG";position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  font-size:10px;letter-spacing:.3em;color:var(--accent);white-space:nowrap;
+  background:var(--bg2);border:1px solid var(--accent-dim);padding:6px 16px;border-radius:999px;
+}
+
+/* ---------- 通用 section ---------- */
+section{padding:110px 0;border-top:1px solid var(--line)}
+.sec-label{font-size:12px;letter-spacing:.35em;color:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.01em;line-height:1.15;margin-bottom:16px}
+.sec-desc{color:var(--muted);max-width:640px;margin-bottom:56px}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:start}
+.about-grid p{color:var(--muted);margin-bottom:18px;font-size:16px}
+.about-grid p strong{color:var(--text);font-weight:600}
+.about-facts{display:flex;flex-direction:column;gap:14px}
+.fact{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px;
+  transition:border-color .2s,transform .2s;
+}
+.fact:hover{border-color:var(--accent-dim);transform:translateX(6px)}
+.fact b{color:var(--accent);font-size:13px;letter-spacing:.1em;display:block;margin-bottom:4px}
+.fact span{font-size:15px}
+
+/* ---------- Awards ---------- */
+.award-main{
+  display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center;
+  background:linear-gradient(135deg,var(--bg2),var(--panel));
+  border:1px solid var(--line);border-radius:20px;padding:44px;margin-bottom:40px;
+}
+.award-main img{width:100%;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;transition:transform .3s}
+.award-main img:hover{transform:scale(1.02)}
+.award-main h3{font-size:26px;margin-bottom:10px}
+.award-main .medal{
+  display:inline-block;font-size:13px;font-weight:700;color:#04121a;background:var(--accent);
+  padding:4px 14px;border-radius:999px;margin-bottom:16px;letter-spacing:.08em;
+}
+.award-main p{color:var(--muted);font-size:15px}
+.cert-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cert{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.cert:hover{transform:translateY(-6px);border-color:var(--accent-dim);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.cert img{width:100%;height:200px;object-fit:cover;object-position:top;cursor:zoom-in}
+.cert-info{padding:16px 18px}
+.cert-info b{font-size:14px;display:block;margin-bottom:2px}
+.cert-info span{font-size:12px;color:var(--muted)}
+
+/* ---------- Project ---------- */
+.project{
+  background:linear-gradient(160deg,var(--bg2),var(--panel) 70%);
+  border:1px solid var(--line);border-radius:24px;padding:56px;position:relative;overflow:hidden;
+}
+.project::before{
+  content:"EN 13814-1";position:absolute;top:24px;right:32px;
+  font-size:13px;letter-spacing:.25em;color:var(--accent);opacity:.6;
+}
+.project h3{font-size:clamp(24px,3.5vw,36px);margin-bottom:6px;max-width:80%}
+.project .proj-meta{color:var(--accent);font-size:14px;letter-spacing:.08em;margin-bottom:28px}
+.project>p{color:var(--muted);max-width:720px;margin-bottom:40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
+.stat{
+  background:rgba(0,229,255,.05);border:1px solid var(--accent-dim);border-radius:14px;
+  padding:22px 20px;text-align:center;
+}
+.stat b{display:block;font-size:clamp(24px,3vw,34px);color:var(--accent);font-weight:800;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted);letter-spacing:.05em}
+.proj-list{list-style:none;display:grid;gap:14px;max-width:760px}
+.proj-list li{
+  padding-left:26px;position:relative;color:var(--muted);font-size:15px;
+}
+.proj-list li::before{
+  content:"▸";position:absolute;left:0;color:var(--accent);
+}
+.proj-list li strong{color:var(--text)}
+
+/* ---------- Internship ---------- */
+.intern{
+  display:grid;grid-template-columns:1fr 320px;gap:56px;align-items:center;
+}
+.intern h3{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+.intern .meta{color:var(--accent);font-size:14px;margin-bottom:24px;letter-spacing:.06em}
+.intern ul{list-style:none;display:grid;gap:12px}
+.intern li{padding-left:24px;position:relative;color:var(--muted);font-size:15px}
+.intern li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;
+  border-radius:2px;background:var(--accent);opacity:.7}
+.intern-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:36px 28px;text-align:center;
+}
+.intern-card .icon{font-size:40px;margin-bottom:14px}
+.intern-card b{display:block;font-size:16px;margin-bottom:8px}
+.intern-card p{font-size:13px;color:var(--muted);margin-bottom:22px}
+
+/* ---------- Activities ---------- */
+.act-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.act{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;
+  transition:border-color .2s,transform .2s;
+}
+.act:hover{border-color:var(--accent-dim);transform:translateY(-4px)}
+.act .tag{font-size:11px;letter-spacing:.2em;color:var(--accent);margin-bottom:10px;display:block}
+.act b{font-size:17px;display:block;margin-bottom:8px}
+.act p{font-size:14px;color:var(--muted)}
+.act.with-img{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}
+.act.with-img img{width:120px;height:150px;object-fit:cover;object-position:top;border-radius:10px;
+  border:1px solid var(--line);cursor:zoom-in}
+
+/* ---------- Skills ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.skill{
+  border:1px solid var(--line);border-radius:16px;padding:28px 24px;background:var(--panel);
+}
+.skill .icon{font-size:26px;margin-bottom:14px}
+.skill b{display:block;font-size:15px;margin-bottom:6px;color:var(--accent);letter-spacing:.05em}
+.skill p{font-size:14px;color:var(--muted)}
+
+/* ---------- Contact ---------- */
+.contact{text-align:center;padding:130px 0}
+.contact h2{margin-bottom:20px}
+.contact p{color:var(--muted);margin-bottom:44px}
+.contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.contact-card{
+  display:flex;align-items:center;gap:12px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:16px 26px;font-size:15px;
+  transition:border-color .2s,transform .2s;
+}
+.contact-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.contact-card .ico{color:var(--accent)}
+
+footer{
+  border-top:1px solid var(--line);padding:32px 0;text-align:center;
+  color:var(--muted);font-size:13px;letter-spacing:.1em;
+}
+footer span{color:var(--accent)}
+
+/* ---------- 灯箱 ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:200;background:rgba(4,7,12,.92);
+  display:none;align-items:center;justify-content:center;padding:40px;cursor:zoom-out;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:92vw;max-height:90vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+
+/* ---------- 滚动显现 ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:960px){
+  .hero-inner{flex-direction:column-reverse;text-align:center;gap:48px}
+  .hero-cta{justify-content:center}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .award-main{grid-template-columns:1fr;padding:32px}
+  .award-main img{max-width:300px;margin:0 auto}
+  .cert-wall{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .project{padding:36px 28px}
+  .intern{grid-template-columns:1fr}
+  .intern-card{max-width:360px}
+  .skill-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  section{padding:72px 0}
+  .nav-links{
+    display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;
+    background:rgba(7,11,18,.97);border-bottom:1px solid var(--line);padding:20px 24px;gap:16px;
+  }
+  .nav-links.open{display:flex}
+  .nav-toggle{display:block}
+  .hero{padding-top:100px}
+  .hero-photo img{width:230px;height:290px}
+  .act-grid{grid-template-columns:1fr}
+  .act.with-img{grid-template-columns:96px 1fr}
+  .act.with-img img{width:96px;height:120px}
+  .skill-grid{grid-template-columns:1fr}
+  .contact-card{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">NICO<span>·</span>JIANG</a>
+    <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="菜单">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">关于</a>
+      <a href="#awards">荣誉</a>
+      <a href="#project">项目</a>
+      <a href="#internship">实习</a>
+      <a href="#activities">活动</a>
+      <a href="#contact">联系</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">IMPERIAL COLLEGE LONDON</div>
+      <h1>蒋钧丞<span class="en">NICO JIANG</span></h1>
+      <p class="hero-sub">帝国理工学院 · 机械工程</p>
+      <p class="hero-slogan">用数据验证结构，用好奇心驱动工程。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#project">查看我的项目</a>
+        <a class="btn btn-ghost" href="#contact">联系我</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="avatar.jpg" alt="蒋钧丞个人照片">
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label reveal">ABOUT ME</div>
+    <h2 class="reveal">从竞赛奖牌<br>到工程报告</h2>
+    <div class="about-grid" style="margin-top:48px">
+      <div class="reveal">
+        <p>你好，我是<strong>蒋钧丞（Nico Jiang）</strong>，帝国理工学院机械工程专业大一在读。</p>
+        <p>我拥有扎实的数理基础——<strong>英国物理奥林匹克（BPhO）全球银奖</strong>、UKMT 高级数学挑战赛金奖、连续三年在澳大利亚数学测评（AMC）中获奖。进入大学后，我把这份热爱带进了真正的工程实践：独立完成面向英国健康与安全执行局（HSE）的约 1700 词英文安全评估报告，用<strong>拉伸试验、应变片测量和有限元模型</strong>交叉验证游乐设施连杆改造的安全性。</p>
+        <p>此前，我曾在江苏依锑柯动力科技有限公司车间实习，参与装配线零部件安装与生产记录整理，全勤完成实习并获得公司正式实习证明。目前正在课程中系统提升 <strong>Python</strong> 编程能力，致力于在机械设计、制造或能源领域积累更多实践经验。</p>
+        <p>课堂之外，我长期打羽毛球，也曾站上校园"好声音"决赛的舞台——我相信工程师既需要严谨，也需要表达力。</p>
+      </div>
+      <div class="about-facts reveal">
+        <div class="fact"><b>教育</b><span>帝国理工学院 · 机械工程 BEng/MEng（大一在读）</span></div>
+        <div class="fact"><b>高中</b><span>上实剑桥 · A-Level A*A*A/A</span></div>
+        <div class="fact"><b>方向</b><span>机械设计 · 制造 · 能源</span></div>
+        <div class="fact"><b>正在寻找</b><span>科研 / 实习机会</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="wrap">
+    <div class="sec-label reveal">AWARDS</div>
+    <h2 class="reveal">荣誉奖项</h2>
+    <p class="sec-desc reveal">数理竞赛是起点——它们教会我用严谨的方式思考问题。</p>
+
+    <div class="award-main reveal">
+      <img src="BPhO.jpg" alt="BPhO 全球银奖证书" onclick="openLightbox(this.src)">
+      <div>
+        <span class="medal">GLOBAL SILVER · 2024</span>
+        <h3>BPhO 英国物理奥林匹克 Round 1</h3>
+        <p>全球银奖。英国最具含金量的高中物理竞赛，考察对物理直觉与数学推导的综合运用。</p>
+      </div>
+    </div>
+
+    <div class="cert-wall">
+      <div class="cert reveal">
+        <img src="Senior%20Mathematcal%20Challenge%202023.jpg" alt="SMC 金奖证书" onclick="openLightbox(this.src)">
+        <div class="cert-info"><b>UKMT 高级数学挑战赛</b><span>金奖 · 2023</span></div>
+      </div>
+      <div class="cert reveal">
+        <img src="2022%20AMC%202.jpg" alt="AMC 2022 全国二等奖" onclick="openLightbox(this.src)">
+        <div class="cert-info"><b>澳大利亚数学测评 AMC</b><span>全国二等奖 · 2022</span></div>
+      </div>
+      <div class="cert reveal">
+        <img src="2023%20AMC%203.jpg" alt="AMC 2023 全国三等奖" onclick="openLightbox(this.src)">
+        <div class="cert-info"><b>澳大利亚数学测评 AMC</b><span>全国三等奖 · 2023</span></div>
+      </div>
+      <div class="cert reveal">
+        <img src="2024%20AMC%203.jpg" alt="AMC 2024 全国三等奖" onclick="openLightbox(this.src)">
+        <div class="cert-info"><b>澳大利亚数学测评 AMC</b><span>全国三等奖 · 2024</span></div>
+      </div>
+      <div class="cert reveal">
+        <img src="FBLA.jpg" alt="FBLA 完赛证书" onclick="openLightbox(this.src)">
+        <div class="cert-info"><b>FBLA 未来商业领袖峰会</b><span>UX 设计 50/100 · 2024</span></div>
+      </div>
+      <div class="cert reveal">
+        <img src="ASDAN%20CHINA%20BUSINESS%20SIMULATION%202022-23.jpg" alt="ASDAN 商赛证书" onclick="openLightbox(this.src)">
+        <div class="cert-info"><b>ASDAN 商业模拟挑战赛</b><span>2022–23</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="project">
+  <div class="wrap">
+    <div class="sec-label reveal">FEATURED PROJECT</div>
+    <h2 class="reveal">精选项目</h2>
+    <p class="sec-desc reveal">把课堂知识用在真实的安全问题上。</p>
+
+    <div class="project reveal">
+      <h3>游乐园设备连杆改造安全性评估</h3>
+      <div class="proj-meta">帝国理工学院机械工程系 · 课程实验项目 · 2026.11</div>
+      <p>面向英国健康与安全执行局（HSE），独立完成约 1700 词英文工程安全评估报告，评估游乐设施连杆钻孔改造的结构安全性。</p>
+      <div class="stats">
+        <div class="stat"><b>257<span style="font-size:.5em"> MPa</span></b><span>屈服强度</span></div>
+        <div class="stat"><b>431<span style="font-size:.5em"> MPa</span></b><span>抗拉强度</span></div>
+        <div class="stat"><b>3.45</b><span>实测应力集中系数</span></div>
+        <div class="stat"><b>1700<span style="font-size:.5em"> 词</span></b><span>英文工程报告</span></div>
+      </div>
+      <ul class="proj-list">
+        <li>完成<strong>低碳钢拉伸试验</strong>，测得屈服强度 257 MPa、抗拉强度 431 MPa、弹性模量 208 GPa，并估算材料疲劳强度；</li>
+        <li>采用<strong>应变片</strong>实测带孔铝板应力集中系数 3.45，与<strong>独立有限元（FE）模型</strong>交叉验证，趋势吻合良好；</li>
+        <li>计算改造前后安全系数（屈服 8.3→2.4，疲劳 9.3→2.7），依据 <strong>EN 13814-1(2019)</strong> 标准提出去毛刺与孔缘例行检查建议。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNSHIP -->
+<section id="internship">
+  <div class="wrap">
+    <div class="sec-label reveal">INTERNSHIP</div>
+    <h2 class="reveal">实习经历</h2>
+    <p class="sec-desc reveal">第一次走进真实车间，理解图纸之外的制造。</p>
+
+    <div class="intern">
+      <div class="reveal">
+        <h3>江苏依锑柯动力科技有限公司</h3>
+        <div class="meta">ETK POWER MACHINERY · 车间实习生 · 2025.07 – 2025.08</div>
+        <ul>
+          <li>协助装配线零部件安装，熟悉动力机械产品的装配流程与车间运作规范；</li>
+          <li>参与整理编制生产记录，了解生产管理与产品出厂检验环节；</li>
+          <li>实习期间全勤、严格遵守公司规章制度，获公司正式实习证明。</li>
+        </ul>
+      </div>
+      <div class="intern-card reveal">
+        <div class="icon">📜</div>
+        <b>正式实习证明</b>
+        <p>由江苏依锑柯动力科技有限公司出具</p>
+        <a class="btn btn-ghost" href="Internship%20Certificate.pdf" target="_blank" style="padding:10px 24px;font-size:14px">查看实习证明 ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <div class="wrap">
+    <div class="sec-label reveal">ACTIVITIES</div>
+    <h2 class="reveal">课外活动与领导力</h2>
+    <p class="sec-desc reveal">工程师既需要严谨，也需要表达力。</p>
+
+    <div class="act-grid">
+      <div class="act reveal">
+        <span class="tag">LEADERSHIP</span>
+        <b>上实剑桥 · 班级学习委员</b>
+        <p>负责班级学习事务协调，做师生之间的信息桥梁。</p>
+      </div>
+      <div class="act reveal">
+        <span class="tag">PERFORMANCE</span>
+        <b>校园"好声音"比赛 · 决赛选手</b>
+        <p>经层层选拔进入决赛，展现心理素质与表现力。</p>
+      </div>
+      <div class="act with-img reveal">
+        <img src="ASDAN%20CHINA%20BUSINESS%20SIMULATION%202022-23.jpg" alt="ASDAN 商赛证书" onclick="openLightbox(this.src)">
+        <div>
+          <span class="tag">BUSINESS</span>
+          <b>ASDAN 中国商业模拟挑战赛</b>
+          <p>2022–23 · 参与商业模拟运营实践。</p>
+        </div>
+      </div>
+      <div class="act reveal">
+        <span class="tag">DESIGN</span>
+        <b>FBLA 未来商业领袖领导力会议</b>
+        <p>2023–24 · 完成 UX 设计、网站设计等多个赛事项目（UX 设计 50/100，网站设计 48/100）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-label reveal">SKILLS &amp; INTERESTS</div>
+    <h2 class="reveal">技能与兴趣</h2>
+    <p class="sec-desc reveal"></p>
+
+    <div class="skill-grid">
+      <div class="skill reveal">
+        <div class="icon">📐</div>
+        <b>工程软件</b>
+        <p>CAD 工程制图与建模</p>
+      </div>
+      <div class="skill reveal">
+        <div class="icon">🐍</div>
+        <b>编程 / 数据</b>
+        <p>Python 基础语法与数据处理，大学课程中系统提升</p>
+      </div>
+      <div class="skill reveal">
+        <div class="icon">🌐</div>
+        <b>语言</b>
+        <p>中文（母语）· 英文（流利，可独立撰写工程报告）</p>
+      </div>
+      <div class="skill reveal">
+        <div class="icon">🏸</div>
+        <b>兴趣</b>
+        <p>羽毛球 —— 长期坚持规律运动，注重反应速度与团队配合</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-label reveal">CONTACT</div>
+    <h2 class="reveal">期待科研与实习机会</h2>
+    <p class="reveal">欢迎随时联系我。</p>
+    <div class="contact-links reveal">
+      <a class="contact-card" href="mailto:nj626@ic.ac.uk"><span class="ico">✉</span> nj626@ic.ac.uk</a>
+      <a class="contact-card" href="tel:+447535458129"><span class="ico">☏</span> +44 7535 458129</a>
+      <a class="contact-card" href="蒋钧丞%20-%20机械工程学生简历1.pdf" target="_blank"><span class="ico">⬇</span> 下载简历</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 NICO JIANG <span>·</span> ENGINEERING, PROVEN BY NUMBERS</div>
+</footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="证书大图">
+</div>
+
+<script>
+function openLightbox(src){
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') document.getElementById('lightbox').classList.remove('open');
+});
+
+// 滚动显现动画
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// 手机端点导航后收起菜单
+document.querySelectorAll('#navLinks a').forEach(a=>
+  a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'))
+);
+</script>
+
+</body>
+</html>
